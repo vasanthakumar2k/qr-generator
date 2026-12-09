@@ -1,7 +1,7 @@
 'use strict';
 
-var chunkLDI3KRRS_cjs = require('./chunk-LDI3KRRS.cjs');
-var chunkI6VKUY3A_cjs = require('./chunk-I6VKUY3A.cjs');
+var chunkVHYYEB37_cjs = require('./chunk-VHYYEB37.cjs');
+var chunkSWHQ5NUQ_cjs = require('./chunk-SWHQ5NUQ.cjs');
 var react = require('react');
 var reactNative = require('react-native');
 var jsxRuntime = require('react/jsx-runtime');
@@ -13,14 +13,14 @@ function QRCodeBase(props) {
   const input = { type, data, ...serializer ? { serializer } : {} };
   const options = { width, height, errorCorrectionLevel, foregroundColor, backgroundColor, margin, skipReadabilityChecks, ...logo ? { logo: { ...logo, src: "native-logo" } } : {} };
   for (const k of Object.keys(options)) if (options[k] === void 0) delete options[k];
-  const model = chunkLDI3KRRS_cjs.useQRModel({ input, options, onError });
-  const uri = react.useMemo(() => model ? chunkI6VKUY3A_cjs.pngToDataUrl(chunkI6VKUY3A_cjs.renderPng(model)) : null, [model]);
+  const model = chunkVHYYEB37_cjs.useQRModel({ input, options, onError });
+  const uri = react.useMemo(() => model ? chunkSWHQ5NUQ_cjs.pngToDataUrl(chunkSWHQ5NUQ_cjs.renderPng(model)) : null, [model]);
   if (!model || !uri) return null;
   const { width: w, height: h } = model.options;
   const l = model.logo;
   let logoStyle;
   if (l && logo) {
-    const { moduleSize, offsetX, offsetY } = chunkI6VKUY3A_cjs.pngLayout(model);
+    const { moduleSize, offsetX, offsetY } = chunkSWHQ5NUQ_cjs.pngLayout(model);
     logoStyle = {
       position: "absolute",
       left: offsetX + l.box.x * moduleSize,
@@ -33,7 +33,7 @@ function QRCodeBase(props) {
     /* @__PURE__ */ jsxRuntime.jsx(reactNative.Image, { source: { uri }, style: { width: w, height: h }, resizeMode: "stretch" }),
     l && logo && logoStyle && /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
       l.config.backgroundColor && (() => {
-        const { moduleSize, offsetX, offsetY } = chunkI6VKUY3A_cjs.pngLayout(model);
+        const { moduleSize, offsetX, offsetY } = chunkSWHQ5NUQ_cjs.pngLayout(model);
         return /* @__PURE__ */ jsxRuntime.jsx(
           reactNative.View,
           {
@@ -49,95 +49,95 @@ var QRCode = react.memo(QRCodeBase);
 
 Object.defineProperty(exports, "MAX_BYTES", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.MAX_BYTES; }
+  get: function () { return chunkSWHQ5NUQ_cjs.MAX_BYTES; }
 });
 Object.defineProperty(exports, "QRCapacityError", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.QRCapacityError; }
+  get: function () { return chunkSWHQ5NUQ_cjs.QRCapacityError; }
 });
 Object.defineProperty(exports, "QREncryptionError", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.QREncryptionError; }
+  get: function () { return chunkSWHQ5NUQ_cjs.QREncryptionError; }
 });
 Object.defineProperty(exports, "QRError", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.QRError; }
+  get: function () { return chunkSWHQ5NUQ_cjs.QRError; }
 });
 Object.defineProperty(exports, "QRRenderError", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.QRRenderError; }
+  get: function () { return chunkSWHQ5NUQ_cjs.QRRenderError; }
 });
 Object.defineProperty(exports, "QRValidationError", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.QRValidationError; }
+  get: function () { return chunkSWHQ5NUQ_cjs.QRValidationError; }
 });
 Object.defineProperty(exports, "QR_TYPES", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.QR_TYPES; }
+  get: function () { return chunkSWHQ5NUQ_cjs.QR_TYPES; }
 });
 Object.defineProperty(exports, "binaryPayload", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.binaryPayload; }
+  get: function () { return chunkSWHQ5NUQ_cjs.binaryPayload; }
 });
 Object.defineProperty(exports, "decryptQRPayload", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.decryptQRPayload; }
+  get: function () { return chunkSWHQ5NUQ_cjs.decryptQRPayload; }
 });
 Object.defineProperty(exports, "generateQR", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.generateQR; }
+  get: function () { return chunkSWHQ5NUQ_cjs.generateQR; }
 });
 Object.defineProperty(exports, "generateQRBase64", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.generateQRBase64; }
+  get: function () { return chunkSWHQ5NUQ_cjs.generateQRBase64; }
 });
 Object.defineProperty(exports, "generateQRDataURL", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.generateQRDataURL; }
+  get: function () { return chunkSWHQ5NUQ_cjs.generateQRDataURL; }
 });
 Object.defineProperty(exports, "generateQRSVG", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.generateQRSVG; }
+  get: function () { return chunkSWHQ5NUQ_cjs.generateQRSVG; }
 });
 Object.defineProperty(exports, "generateQRSync", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.generateQRSync; }
+  get: function () { return chunkSWHQ5NUQ_cjs.generateQRSync; }
 });
 Object.defineProperty(exports, "getSupportedTypes", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.getSupportedTypes; }
+  get: function () { return chunkSWHQ5NUQ_cjs.getSupportedTypes; }
 });
 Object.defineProperty(exports, "isValidEmail", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.isValidEmail; }
+  get: function () { return chunkSWHQ5NUQ_cjs.isValidEmail; }
 });
 Object.defineProperty(exports, "isValidHexColor", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.isValidHexColor; }
+  get: function () { return chunkSWHQ5NUQ_cjs.isValidHexColor; }
 });
 Object.defineProperty(exports, "isValidPhone", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.isValidPhone; }
+  get: function () { return chunkSWHQ5NUQ_cjs.isValidPhone; }
 });
 Object.defineProperty(exports, "isValidUpiId", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.isValidUpiId; }
+  get: function () { return chunkSWHQ5NUQ_cjs.isValidUpiId; }
 });
 Object.defineProperty(exports, "isValidUrl", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.isValidUrl; }
+  get: function () { return chunkSWHQ5NUQ_cjs.isValidUrl; }
 });
 Object.defineProperty(exports, "registerQRType", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.registerQRType; }
+  get: function () { return chunkSWHQ5NUQ_cjs.registerQRType; }
 });
 Object.defineProperty(exports, "textPayload", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.textPayload; }
+  get: function () { return chunkSWHQ5NUQ_cjs.textPayload; }
 });
 Object.defineProperty(exports, "validateQRData", {
   enumerable: true,
-  get: function () { return chunkI6VKUY3A_cjs.validateQRData; }
+  get: function () { return chunkSWHQ5NUQ_cjs.validateQRData; }
 });
 exports.QRCode = QRCode;
 //# sourceMappingURL=native.cjs.map

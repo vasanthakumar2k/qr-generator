@@ -1,4 +1,4 @@
-import { formatInputSync, buildModel, resolveOptions, QRError, formatInput } from './chunk-OOEV3W2A.js';
+import { formatInputSync, buildModel, resolveOptions, QRError, formatInput } from './chunk-53F3QVJ2.js';
 import { useMemo, useState, useEffect } from 'react';
 
 function stableKey(value) {
@@ -39,5 +39,5 @@ function useQRModel({ input, options, onError }) {
 }
 
 export { useQRModel };
-//# sourceMappingURL=chunk-GPDJJMJ3.js.map
-//# sourceMappingURL=chunk-GPDJJMJ3.js.map
+//# sourceMappingURL=chunk-53DGCW6Q.js.map
+//# sourceMappingURL=chunk-53DGCW6Q.js.map

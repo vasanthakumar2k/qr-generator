@@ -1,10 +1,4 @@
-'use strict';
-
-var qrcode = require('qrcode-generator');
-
-function _interopDefault (e) { return e && e.__esModule ? e : { default: e }; }
-
-var qrcode__default = /*#__PURE__*/_interopDefault(qrcode);
+import qrcode from 'qrcode-generator';
 
 // src/core/errors.ts
 var QRError = class extends Error {
@@ -169,7 +163,7 @@ function buildModel(payload, options) {
   if (bytes.length === 0) throw new QRValidationError("MISSING_DATA", "The payload is empty.", "data");
   let qr;
   try {
-    qr = qrcode__default.default(0, options.errorCorrectionLevel);
+    qr = qrcode(0, options.errorCorrectionLevel);
     qr.addData(toLatin1(bytes), "Byte");
     qr.make();
   } catch {
@@ -867,11 +861,11 @@ function formatCalendar(data) {
   if (url !== void 0 && !isValidUrl(url)) fail("INVALID_URL", `"${url}" is not a valid http(s) URL.`, "url");
   const location = optionalString(d.location, "location", "calendar");
   const description = optionalString(d.description, "description", "calendar");
-  const uid = optionalString(d.uid, "uid", "calendar") ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ""}`)}@qr-generator`;
+  const uid = optionalString(d.uid, "uid", "calendar") ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ""}`)}@qr-code-generator`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//qr-generator//EN",
+    "PRODID:-//qr-code-generator//EN",
     "BEGIN:VEVENT",
     `UID:${escapeText(uid)}`,
     `DTSTAMP:${formatUtc(Date.now())}`,
@@ -1201,38 +1195,6 @@ function validateQRData(input, options) {
   }
 }
 
-exports.MAX_BYTES = MAX_BYTES;
-exports.QRCapacityError = QRCapacityError;
-exports.QREncryptionError = QREncryptionError;
-exports.QRError = QRError;
-exports.QRRenderError = QRRenderError;
-exports.QRValidationError = QRValidationError;
-exports.QR_TYPES = QR_TYPES;
-exports.binaryPayload = binaryPayload;
-exports.buildModel = buildModel;
-exports.decryptQRPayload = decryptQRPayload;
-exports.formatInput = formatInput;
-exports.formatInputSync = formatInputSync;
-exports.generateQR = generateQR;
-exports.generateQRBase64 = generateQRBase64;
-exports.generateQRDataURL = generateQRDataURL;
-exports.generateQRSVG = generateQRSVG;
-exports.generateQRSync = generateQRSync;
-exports.getSupportedTypes = getSupportedTypes;
-exports.isValidEmail = isValidEmail;
-exports.isValidHexColor = isValidHexColor;
-exports.isValidPhone = isValidPhone;
-exports.isValidUpiId = isValidUpiId;
-exports.isValidUrl = isValidUrl;
-exports.modelToPath = modelToPath;
-exports.opacityOf = opacityOf;
-exports.pngLayout = pngLayout;
-exports.pngToDataUrl = pngToDataUrl;
-exports.registerQRType = registerQRType;
-exports.renderPng = renderPng;
-exports.resolveOptions = resolveOptions;
-exports.rgbHex = rgbHex;
-exports.textPayload = textPayload;
-exports.validateQRData = validateQRData;
-//# sourceMappingURL=chunk-I6VKUY3A.cjs.map
-//# sourceMappingURL=chunk-I6VKUY3A.cjs.map
+export { MAX_BYTES, QRCapacityError, QREncryptionError, QRError, QRRenderError, QRValidationError, QR_TYPES, binaryPayload, buildModel, decryptQRPayload, formatInput, formatInputSync, generateQR, generateQRBase64, generateQRDataURL, generateQRSVG, generateQRSync, getSupportedTypes, isValidEmail, isValidHexColor, isValidPhone, isValidUpiId, isValidUrl, modelToPath, opacityOf, pngLayout, pngToDataUrl, registerQRType, renderPng, resolveOptions, rgbHex, textPayload, validateQRData };
+//# sourceMappingURL=chunk-53F3QVJ2.js.map
+//# sourceMappingURL=chunk-53F3QVJ2.js.map

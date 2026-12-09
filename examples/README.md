@@ -1,6 +1,6 @@
 # Examples
 
-Small, copy-friendly apps for each platform. Each one depends on the package from this repository (`"@akvasanthakumar/qr-generator": "file:../.."`), so build the package first (`npm run build` in the repository root), then run `npm install` and the start command inside the example folder.
+Small, copy-friendly apps for each platform. Each one depends on the package from this repository (`"qr-code-generator": "file:../.."`), so build the package first (`npm run build` in the repository root), then run `npm install` and the start command inside the example folder.
 
 | Folder | Platform | Start |
 | --- | --- | --- |

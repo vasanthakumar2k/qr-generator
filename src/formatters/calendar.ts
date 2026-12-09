@@ -125,11 +125,11 @@ export function formatCalendar(data: unknown): QRPayload {
   if (url !== undefined && !isValidUrl(url)) fail('INVALID_URL', `"${url}" is not a valid http(s) URL.`, 'url');
   const location = optionalString(d.location, 'location', 'calendar');
   const description = optionalString(d.description, 'description', 'calendar');
-  const uid = optionalString(d.uid, 'uid', 'calendar') ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ''}`)}@qr-generator`;
+  const uid = optionalString(d.uid, 'uid', 'calendar') ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ''}`)}@qr-code-generator`;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//qr-generator//EN',
+    'PRODID:-//qr-code-generator//EN',
     'BEGIN:VEVENT',
     `UID:${escapeText(uid)}`,
     `DTSTAMP:${formatUtc(Date.now())}`,

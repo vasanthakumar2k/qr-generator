@@ -1,5 +1,5 @@
 {
-  "name": "@akvasanthakumar/qr-generator",
+  "name": "qr-code-generator",
   "version": "1.0.0",
   "description": "Universal QR code generator for React, Next.js and React Native. 26 data types (text, URL, JSON, Wi-Fi, vCard, UPI, WhatsApp, calendar, encrypted and more) with validation, PNG / SVG / Base64 / Data URL output, logo support and full TypeScript types.",
   "keywords": [
@@ -134,8 +134,5 @@
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.1"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

@@ -1,5 +1,5 @@
 // App Router, Server Component: no hooks and no client JavaScript. Import from the /core entry.
-import { generateQRDataURL } from '@akvasanthakumar/qr-generator/core';
+import { generateQRDataURL } from 'qr-code-generator/core';
 
 export default async function ServerQR() {
   const src = await generateQRDataURL({
