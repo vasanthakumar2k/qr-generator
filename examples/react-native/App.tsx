@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SafeAreaView, ScrollView, Text, TextInput, View } from 'react-native';
-import { QRCode } from 'qr-generator'; // or 'qr-generator/native' to be explicit
+import { QRCode } from '@akvasanthakumar/qr-generator'; // or '@akvasanthakumar/qr-generator/native' to be explicit
 
 export default function App() {
   const [password, setPassword] = useState('Office@123');

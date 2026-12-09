@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { QRCode, generateQR, type QRError } from 'qr-generator';
+import { QRCode, generateQR, type QRError } from '@akvasanthakumar/qr-generator';
 
 function App() {
   const [wifiPassword, setWifiPassword] = useState('Office@123');
