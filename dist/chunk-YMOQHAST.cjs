@@ -1,6 +1,6 @@
 'use strict';
 
-var chunkSWHQ5NUQ_cjs = require('./chunk-SWHQ5NUQ.cjs');
+var chunkROIC5P27_cjs = require('./chunk-ROIC5P27.cjs');
 var react = require('react');
 
 function stableKey(value) {
@@ -16,18 +16,18 @@ function useQRModel({ input, options, onError }) {
   const key = stableKey([input, options]);
   const sync = react.useMemo(() => {
     try {
-      const { payload } = chunkSWHQ5NUQ_cjs.formatInputSync({ ...input, options });
-      return { model: chunkSWHQ5NUQ_cjs.buildModel(payload, chunkSWHQ5NUQ_cjs.resolveOptions(options)) };
+      const { payload } = chunkROIC5P27_cjs.formatInputSync({ ...input, options });
+      return { model: chunkROIC5P27_cjs.buildModel(payload, chunkROIC5P27_cjs.resolveOptions(options)) };
     } catch (e) {
-      if (e instanceof chunkSWHQ5NUQ_cjs.QRError && e.code === "SYNC_NOT_SUPPORTED") return { pending: true };
-      return { error: e instanceof chunkSWHQ5NUQ_cjs.QRError ? e : new chunkSWHQ5NUQ_cjs.QRError("RENDER_FAILED", "Rendering the QR code failed.") };
+      if (e instanceof chunkROIC5P27_cjs.QRError && e.code === "SYNC_NOT_SUPPORTED") return { pending: true };
+      return { error: e instanceof chunkROIC5P27_cjs.QRError ? e : new chunkROIC5P27_cjs.QRError("RENDER_FAILED", "Rendering the QR code failed.") };
     }
   }, [key]);
   const [async, setAsync] = react.useState(null);
   react.useEffect(() => {
     if (!("pending" in sync)) return;
     let cancelled = false;
-    chunkSWHQ5NUQ_cjs.formatInput({ ...input, options }).then(({ payload }) => chunkSWHQ5NUQ_cjs.buildModel(payload, chunkSWHQ5NUQ_cjs.resolveOptions(options))).then((model) => !cancelled && setAsync({ key, state: { model } })).catch((e) => !cancelled && setAsync({ key, state: { error: e instanceof chunkSWHQ5NUQ_cjs.QRError ? e : new chunkSWHQ5NUQ_cjs.QRError("RENDER_FAILED", "Rendering the QR code failed.") } }));
+    chunkROIC5P27_cjs.formatInput({ ...input, options }).then(({ payload }) => chunkROIC5P27_cjs.buildModel(payload, chunkROIC5P27_cjs.resolveOptions(options))).then((model) => !cancelled && setAsync({ key, state: { model } })).catch((e) => !cancelled && setAsync({ key, state: { error: e instanceof chunkROIC5P27_cjs.QRError ? e : new chunkROIC5P27_cjs.QRError("RENDER_FAILED", "Rendering the QR code failed.") } }));
     return () => {
       cancelled = true;
     };
@@ -41,5 +41,5 @@ function useQRModel({ input, options, onError }) {
 }
 
 exports.useQRModel = useQRModel;
-//# sourceMappingURL=chunk-VHYYEB37.cjs.map
-//# sourceMappingURL=chunk-VHYYEB37.cjs.map
+//# sourceMappingURL=chunk-YMOQHAST.cjs.map
+//# sourceMappingURL=chunk-YMOQHAST.cjs.map

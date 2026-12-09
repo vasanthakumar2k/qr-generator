@@ -867,11 +867,11 @@ function formatCalendar(data) {
   if (url !== void 0 && !isValidUrl(url)) fail("INVALID_URL", `"${url}" is not a valid http(s) URL.`, "url");
   const location = optionalString(d.location, "location", "calendar");
   const description = optionalString(d.description, "description", "calendar");
-  const uid = optionalString(d.uid, "uid", "calendar") ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ""}`)}@qr-code-generator`;
+  const uid = optionalString(d.uid, "uid", "calendar") ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ""}`)}@qr-gen-studio`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//qr-code-generator//EN",
+    "PRODID:-//qr-gen-studio//EN",
     "BEGIN:VEVENT",
     `UID:${escapeText(uid)}`,
     `DTSTAMP:${formatUtc(Date.now())}`,
@@ -1234,5 +1234,5 @@ exports.resolveOptions = resolveOptions;
 exports.rgbHex = rgbHex;
 exports.textPayload = textPayload;
 exports.validateQRData = validateQRData;
-//# sourceMappingURL=chunk-SWHQ5NUQ.cjs.map
-//# sourceMappingURL=chunk-SWHQ5NUQ.cjs.map
+//# sourceMappingURL=chunk-ROIC5P27.cjs.map
+//# sourceMappingURL=chunk-ROIC5P27.cjs.map

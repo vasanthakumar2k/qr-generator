@@ -1,5 +1,5 @@
 {
-  "name": "qr-code-generator",
+  "name": "qr-gen-studio",
   "version": "1.0.0",
   "description": "Universal QR code generator for React, Next.js and React Native. 26 data types (text, URL, JSON, Wi-Fi, vCard, UPI, WhatsApp, calendar, encrypted and more) with validation, PNG / SVG / Base64 / Data URL output, logo support and full TypeScript types.",
   "keywords": [
@@ -10,7 +10,6 @@
     "qrcode-generator",
     "qr-code-generator",
     "generate-qr",
-    "qr-generator",
     "react",
     "react-component",
     "reactjs",
@@ -42,7 +41,9 @@
     "typescript",
     "zero-config",
     "no-canvas",
-    "cross-platform"
+    "cross-platform",
+    "qr-gen-studio",
+    "qr-studio"
   ],
   "author": "Vasanthakumar A <2002vasanthakumar@gmail.com>",
   "license": "MIT",

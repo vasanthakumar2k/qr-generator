@@ -861,11 +861,11 @@ function formatCalendar(data) {
   if (url !== void 0 && !isValidUrl(url)) fail("INVALID_URL", `"${url}" is not a valid http(s) URL.`, "url");
   const location = optionalString(d.location, "location", "calendar");
   const description = optionalString(d.description, "description", "calendar");
-  const uid = optionalString(d.uid, "uid", "calendar") ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ""}`)}@qr-code-generator`;
+  const uid = optionalString(d.uid, "uid", "calendar") ?? `${hash(`${title}|${start.text}|${end.text}|${location ?? ""}`)}@qr-gen-studio`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//qr-code-generator//EN",
+    "PRODID:-//qr-gen-studio//EN",
     "BEGIN:VEVENT",
     `UID:${escapeText(uid)}`,
     `DTSTAMP:${formatUtc(Date.now())}`,
@@ -1196,5 +1196,5 @@ function validateQRData(input, options) {
 }
 
 export { MAX_BYTES, QRCapacityError, QREncryptionError, QRError, QRRenderError, QRValidationError, QR_TYPES, binaryPayload, buildModel, decryptQRPayload, formatInput, formatInputSync, generateQR, generateQRBase64, generateQRDataURL, generateQRSVG, generateQRSync, getSupportedTypes, isValidEmail, isValidHexColor, isValidPhone, isValidUpiId, isValidUrl, modelToPath, opacityOf, pngLayout, pngToDataUrl, registerQRType, renderPng, resolveOptions, rgbHex, textPayload, validateQRData };
-//# sourceMappingURL=chunk-53F3QVJ2.js.map
-//# sourceMappingURL=chunk-53F3QVJ2.js.map
+//# sourceMappingURL=chunk-HUSFUFR3.js.map
+//# sourceMappingURL=chunk-HUSFUFR3.js.map

@@ -2,7 +2,7 @@
 // It still renders the real SVG in the server HTML.
 'use client';
 
-import { QRCode } from 'qr-code-generator';
+import { QRCode } from 'qr-gen-studio';
 
 export default function Page() {
   return (
