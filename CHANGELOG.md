@@ -10,6 +10,6 @@ First release.
 - Validation with predictable error codes (`QRError.code`), no silent conversion, no silent truncation.
 - Output: PNG (with raw bytes), SVG, Base64 and Data URL. Colours, size, quiet zone, error correction level, transparent background and a centre logo (SVG and components).
 - Readability guards for contrast, quiet zone and logo size (can be switched off with `skipReadabilityChecks`).
-- `QRCode` component for the web (inline SVG, server-render safe) and for React Native (`universal-qr-generator/native`, PNG plus logo overlay, no extra dependencies).
+- `QRCode` component for the web (inline SVG, server-render safe) and for React Native (`qr-generator/native`, PNG plus logo overlay, no extra dependencies).
 - AES-256-GCM `encrypted` type (PBKDF2 key derivation, random salt and nonce) and `decryptQRPayload`.
 - Pure JavaScript PNG encoder, so it works the same on every platform. Single runtime dependency: `qrcode-generator` (MIT).

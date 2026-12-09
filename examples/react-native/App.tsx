@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SafeAreaView, ScrollView, Text, TextInput, View } from 'react-native';
-import { QRCode } from 'universal-qr-generator'; // or 'universal-qr-generator/native' to be explicit
+import { QRCode } from 'qr-generator'; // or 'qr-generator/native' to be explicit
 
 export default function App() {
   const [password, setPassword] = useState('Office@123');
@@ -9,7 +9,7 @@ export default function App() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={{ padding: 24, gap: 24 }}>
-        <Text style={{ fontSize: 22, fontWeight: '600' }}>universal-qr-generator</Text>
+        <Text style={{ fontSize: 22, fontWeight: '600' }}>qr-generator</Text>
 
         <QRCode type="json" data={{ id: 101, name: 'Vasanth' }} width={250} height={250} />
 

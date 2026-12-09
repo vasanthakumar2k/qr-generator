@@ -62,7 +62,7 @@ check(!/react-dom/.test(distFiles.map(read).join('')), 'no react-dom dependency'
 // 5. what npm would publish
 const pack = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: root, shell: true }).toString());
 const published = pack[0].files.map((f) => f.path);
-check(published.every((f) => /^(dist\/|README\.md$|CHANGELOG\.md$|LICENSE$|package\.json$)/.test(f)), `published files are clean (${published.length} files, ${(pack[0].size / 1024).toFixed(0)} kB)`);
+check(published.every((f) => /^(dist\/|docs\/images\/|README\.md$|CHANGELOG\.md$|LICENSE$|package\.json$)/.test(f)), `published files are clean (${published.length} files, ${(pack[0].size / 1024).toFixed(0)} kB)`);
 check(!published.some((f) => /^(src|tests|examples|scripts|node_modules)\//.test(f)), 'no src / tests / examples published');
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nAll package checks passed');

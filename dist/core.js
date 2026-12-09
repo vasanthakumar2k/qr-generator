@@ -1,3 +1,3 @@
-export { MAX_BYTES, QRCapacityError, QREncryptionError, QRError, QRRenderError, QRValidationError, QR_TYPES, binaryPayload, decryptQRPayload, generateQR, generateQRBase64, generateQRDataURL, generateQRSVG, generateQRSync, getSupportedTypes, isValidEmail, isValidHexColor, isValidPhone, isValidUpiId, isValidUrl, registerQRType, textPayload, validateQRData } from './chunk-G2MWIPK3.js';
+export { MAX_BYTES, QRCapacityError, QREncryptionError, QRError, QRRenderError, QRValidationError, QR_TYPES, binaryPayload, decryptQRPayload, generateQR, generateQRBase64, generateQRDataURL, generateQRSVG, generateQRSync, getSupportedTypes, isValidEmail, isValidHexColor, isValidPhone, isValidUpiId, isValidUrl, registerQRType, textPayload, validateQRData } from './chunk-OOEV3W2A.js';
 //# sourceMappingURL=core.js.map
 //# sourceMappingURL=core.js.map

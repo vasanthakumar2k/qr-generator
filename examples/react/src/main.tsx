@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { QRCode, generateQR, type QRError } from 'universal-qr-generator';
+import { QRCode, generateQR, type QRError } from 'qr-generator';
 
 function App() {
   const [wifiPassword, setWifiPassword] = useState('Office@123');
@@ -18,7 +18,7 @@ function App() {
 
   return (
     <main style={{ fontFamily: 'system-ui', padding: 24, display: 'grid', gap: 24, maxWidth: 560 }}>
-      <h1>universal-qr-generator</h1>
+      <h1>qr-generator</h1>
 
       <section>
         <h2>Text</h2>

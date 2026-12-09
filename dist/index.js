@@ -1,6 +1,6 @@
-import { useQRModel } from './chunk-7QW43QKF.js';
-import { opacityOf, rgbHex, modelToPath } from './chunk-G2MWIPK3.js';
-export { MAX_BYTES, QRCapacityError, QREncryptionError, QRError, QRRenderError, QRValidationError, QR_TYPES, binaryPayload, decryptQRPayload, generateQR, generateQRBase64, generateQRDataURL, generateQRSVG, generateQRSync, getSupportedTypes, isValidEmail, isValidHexColor, isValidPhone, isValidUpiId, isValidUrl, registerQRType, textPayload, validateQRData } from './chunk-G2MWIPK3.js';
+import { useQRModel } from './chunk-GPDJJMJ3.js';
+import { opacityOf, rgbHex, modelToPath } from './chunk-OOEV3W2A.js';
+export { MAX_BYTES, QRCapacityError, QREncryptionError, QRError, QRRenderError, QRValidationError, QR_TYPES, binaryPayload, decryptQRPayload, generateQR, generateQRBase64, generateQRDataURL, generateQRSVG, generateQRSync, getSupportedTypes, isValidEmail, isValidHexColor, isValidPhone, isValidUpiId, isValidUrl, registerQRType, textPayload, validateQRData } from './chunk-OOEV3W2A.js';
 import { memo } from 'react';
 import { jsxs, jsx } from 'react/jsx-runtime';
 

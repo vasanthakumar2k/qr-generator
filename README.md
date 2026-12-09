@@ -1,9 +1,20 @@
-# universal-qr-generator
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/npm/qr-generator@1/docs/images/hero.png" alt="qr-generator: one QR code API for React, Next.js and React Native" width="100%" />
+</p>
+
+# qr-generator
+
+[![npm](https://img.shields.io/npm/v/qr-generator.svg)](https://www.npmjs.com/package/qr-generator)
+[![downloads](https://img.shields.io/npm/dm/qr-generator.svg)](https://www.npmjs.com/package/qr-generator)
+[![license](https://img.shields.io/npm/l/qr-generator.svg)](LICENSE)
+![platforms](https://img.shields.io/badge/platforms-Web%20%7C%20Next.js%20%7C%20iOS%20%7C%20Android%20%7C%20Node-blue)
+![dependencies](https://img.shields.io/badge/dependencies-1-brightgreen)
+![typescript](https://img.shields.io/badge/TypeScript-ready-3178C6)
 
 **One QR code API for React, Next.js and React Native.** Pick a `type`, pass your `data`, and get a valid QR code. The package formats, validates and escapes the data for you.
 
 ```ts
-import { generateQR } from 'universal-qr-generator';
+import { generateQR } from 'qr-generator';
 
 const result = await generateQR({
   type: 'wifi',
@@ -13,6 +24,10 @@ const result = await generateQR({
 
 result.data; // 'data:image/png;base64,...' (ready for <img src> or React Native <Image>)
 ```
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/npm/qr-generator@1/docs/images/demo.gif" alt="Demo: the same API producing a QR code for text, URL, Wi-Fi, vCard, UPI, calendar, location and WhatsApp" width="560" />
+</p>
 
 This package only **generates** QR codes. It is not a scanner, never asks for camera permission and is not a barcode library.
 
@@ -31,18 +46,20 @@ This package only **generates** QR codes. It is not a scanner, never asks for ca
 - Works on web, Node, Next.js and React Native with the same results. The PNG encoder is plain JavaScript, so there is no canvas or native module.
 - One runtime dependency: [`qrcode-generator`](https://www.npmjs.com/package/qrcode-generator) (MIT, zero dependencies).
 
+![Platforms: React, Next.js and React Native](https://cdn.jsdelivr.net/npm/qr-generator@1/docs/images/platforms.png)
+
 ## Install
 
 ```bash
-npm install universal-qr-generator
+npm install qr-generator
 ```
 
 ```bash
-yarn add universal-qr-generator
+yarn add qr-generator
 ```
 
 ```bash
-npx expo install universal-qr-generator
+npx expo install qr-generator
 ```
 
 No linking, no `pod install`, no Gradle changes.
@@ -63,12 +80,12 @@ The package has no native code, so the limits come from your React, React Native
 | Browsers | any with ES2020 | latest |
 | JDK, Gradle, Android SDK, Xcode | not required by this package, set by your app | not required by this package |
 
-The core API (`universal-qr-generator/core`) needs no React at all.
+The core API (`qr-generator/core`) needs no React at all.
 
 ## React
 
 ```tsx
-import { QRCode, generateQR } from 'universal-qr-generator';
+import { QRCode, generateQR } from 'qr-generator';
 
 // 1. Component (inline SVG)
 <QRCode type="text" data="Hello React" width={250} height={250} />
@@ -87,7 +104,7 @@ Component props: `type`, `data`, plus the [styling options](#styling-options) as
 ```tsx
 // app/page.tsx (App Router)
 'use client';
-import { QRCode } from 'universal-qr-generator';
+import { QRCode } from 'qr-generator';
 
 export default function Page() {
   return <QRCode type="url" data="https://example.com" />;
@@ -96,7 +113,7 @@ export default function Page() {
 
 ```tsx
 // pages/index.tsx (Pages Router): no directive needed
-import { QRCode } from 'universal-qr-generator';
+import { QRCode } from 'qr-generator';
 
 export default function Home() {
   return <QRCode type="url" data="https://example.com" />;
@@ -107,7 +124,7 @@ In a **Server Component** or route handler, use the function API from the core e
 
 ```tsx
 // app/qr/page.tsx (Server Component)
-import { generateQRDataURL } from 'universal-qr-generator/core';
+import { generateQRDataURL } from 'qr-generator/core';
 
 export default async function Page() {
   const src = await generateQRDataURL({ type: 'url', data: 'https://example.com' });
@@ -120,20 +137,22 @@ The `encrypted` type needs async work, so the component fills it in after mount.
 ## React Native
 
 ```tsx
-import { QRCode } from 'universal-qr-generator'; // Metro should pick the native build (see below)
+import { QRCode } from 'qr-generator'; // Metro should pick the native build (see below)
 
 export default function App() {
   return <QRCode type="json" data={{ id: 101, name: 'Vasanth' }} width={250} height={250} />;
 }
 ```
 
-The package declares a `react-native` export condition (used by Metro in React Native 0.79 and newer) and a `package.json#react-native` field for older versions. If your setup still loads the web build, import it explicitly from `universal-qr-generator/native`.
+The package declares a `react-native` export condition (used by Metro in React Native 0.79 and newer) and a `package.json#react-native` field for older versions. If your setup still loads the web build, import it explicitly from `qr-generator/native`.
 
 - It draws a PNG with `<Image>` and puts the logo on top as another `<Image>`. It needs no canvas, no `react-native-svg` and no permissions.
 - Logos accept a URL, `{ uri }` or `require('./logo.png')`.
 - The `encrypted` type needs Web Crypto, which React Native does not have. Pass a compatible object, for example from `react-native-quick-crypto`: `data={{ payload, key, crypto }}`.
 
 ## Data types
+
+![Eight of the 26 supported data types rendered as QR codes](https://cdn.jsdelivr.net/npm/qr-generator@1/docs/images/types.png)
 
 Every example below is a complete input for `generateQR`. Use `getSupportedTypes()` for the list at runtime.
 
@@ -245,7 +264,7 @@ await generateQR({ type: 'key-value', data: { employeeId: 'EMP101', employeeName
 ### Encrypted
 
 ```ts
-import { generateQR, decryptQRPayload } from 'universal-qr-generator';
+import { generateQR, decryptQRPayload } from 'qr-generator';
 
 const qr = await generateQR({
   type: 'encrypted',
@@ -264,6 +283,8 @@ const text = await decryptQRPayload(scannedText, process.env.QR_SECRET!);
 - Needs Web Crypto: browsers, Node 18+ and Next.js have it. On React Native pass `crypto` (see [React Native](#react-native)).
 
 ## Styling options
+
+![Colours, error correction, centre logo and transparent background](https://cdn.jsdelivr.net/npm/qr-generator@1/docs/images/styling.png)
 
 ```ts
 await generateQR({
@@ -348,9 +369,9 @@ Exported types: `QRInput`, `QRInputMap`, `QRType`, `QROptions`, `QRLogo`, `QRRes
 **Adding your own type:**
 
 ```ts
-import { registerQRType, textPayload, generateQR } from 'universal-qr-generator';
+import { registerQRType, textPayload, generateQR } from 'qr-generator';
 
-declare module 'universal-qr-generator' {
+declare module 'qr-generator' {
   interface QRInputMap { 'ticket': { id: string } }
 }
 
@@ -363,7 +384,7 @@ await generateQR({ type: 'ticket', data: { id: 'A-17' } });
 `generateQR` rejects with a `QRError`. Check `error.code` (stable) rather than the message. `error.field` names the input field when known.
 
 ```ts
-import { generateQR, QRError } from 'universal-qr-generator';
+import { generateQR, QRError } from 'qr-generator';
 
 try {
   await generateQR({ type: 'email', data: { address: 'nope' } });
@@ -408,7 +429,7 @@ Error classes: `QRError` (base), `QRValidationError`, `QRCapacityError`, `QRRend
 | --- | --- | --- |
 | React (web) | `QRCode` renders inline SVG | rendered in a browser DOM (jsdom) and scanned back |
 | Next.js, server rendering | the same component renders the real SVG into the HTML | rendered with `react-dom/server` in plain Node, with no `window` or `document`, and scanned back |
-| Node, Next.js route handlers, Server Components | `generateQR` from `universal-qr-generator/core` | run in Node 24 against the built package (ESM and CommonJS) |
+| Node, Next.js route handlers, Server Components | `generateQR` from `qr-generator/core` | run in Node 24 against the built package (ESM and CommonJS) |
 | React Native (Android, iOS), Expo | `QRCode` draws a PNG `<Image>` plus a logo `<Image>` | rendered against a stand-in for `react-native`, and the PNG it produces is scanned back |
 
 Every type's PNG and SVG output is decoded with an independent decoder ([jsQR](https://github.com/cozmo/jsQR)) in the test suite, and the decoded text is compared with the expected payload.
@@ -423,9 +444,9 @@ Implementation notes: no `window`, `document`, `canvas`, `btoa`, `Buffer` or `Te
 - **`INVALID_DIMENSIONS` for a small PNG**: a PNG needs at least one pixel per module. Raise `width`, or use `format: 'svg'` which scales to any size.
 - **Code is hard to scan**: keep dark on light, a quiet zone of 4 or more, and avoid large logos. Print at least 2 cm wide.
 - **`LOGO_UNSUPPORTED`**: use `format: 'svg'` or the `QRCode` component.
-- **Next.js: "You're importing a component that needs useState / useMemo"**: add `'use client'` to the file that imports `QRCode`, or use `generateQRDataURL` from `universal-qr-generator/core` in Server Components.
+- **Next.js: "You're importing a component that needs useState / useMemo"**: add `'use client'` to the file that imports `QRCode`, or use `generateQRDataURL` from `qr-generator/core` in Server Components.
 - **React Native: `ENCRYPTION_UNAVAILABLE`**: pass a Web Crypto compatible `crypto` in `data`.
-- **React Native: Metro picks the web build**: import from `universal-qr-generator/native`.
+- **React Native: Metro picks the web build**: import from `qr-generator/native`.
 - **Wi-Fi code not accepted**: the phone camera needs the exact security type. Check `security` and the password length.
 - **Calendar event on the wrong time**: add `timezone`, or include an offset (`+05:30`) or `Z` in the date string.
 
@@ -447,11 +468,8 @@ Implementation notes: no `window`, `document`, `canvas`, `btoa`, `Buffer` or `Te
 | `isValidEmail`, `isValidPhone`, `isValidUrl`, `isValidUpiId`, `isValidHexColor` | format checks |
 | `QRError`, `QRValidationError`, `QRCapacityError`, `QRRenderError`, `QREncryptionError` | error classes |
 
-Entry points: `universal-qr-generator` (functions and web component), `universal-qr-generator/native` (functions and React Native component), `universal-qr-generator/core` (functions only, no React).
+Entry points: `qr-generator` (functions and web component), `qr-generator/native` (functions and React Native component), `qr-generator/core` (functions only, no React).
 
 ## License
 
 MIT. Built on [`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator) (MIT). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
-#   q r - g e n e r a t o r  
- #   q r - g e n e r a t o r  
- 
