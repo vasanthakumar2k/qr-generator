@@ -29,7 +29,7 @@ result.data; // 'data:image/png;base64,...' (ready for <img src> or React Native
   <img src="https://cdn.jsdelivr.net/npm/qr-gen-studio@1/docs/images/demo.gif" alt="Demo: the same API producing a QR code for text, URL, Wi-Fi, vCard, UPI, calendar, location and WhatsApp" width="560" />
 </p>
 
-To read a QR code back (camera or image upload), use the companion package [`@akvasanthakumar/qr-code-scanner`](https://www.npmjs.com/package/@akvasanthakumar/qr-code-scanner). This package only **generates** codes and never asks for camera permission.
+To read a QR code back (camera or image upload), use the companion package [`qr-scanner-studio`](https://www.npmjs.com/package/qr-scanner-studio). This package only **generates** codes and never asks for camera permission.
 
 ## Contents
 

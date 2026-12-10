@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- README now links to the companion scanner package, `qr-scanner-studio`.
+- README images are served from the package via jsDelivr.
+
 ## 1.0.0
 
 First release.
