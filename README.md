@@ -29,7 +29,7 @@ result.data; // 'data:image/png;base64,...' (ready for <img src> or React Native
   <img src="https://cdn.jsdelivr.net/npm/qr-gen-studio@1/docs/images/demo.gif" alt="Demo: the same API producing a QR code for text, URL, Wi-Fi, vCard, UPI, calendar, location and WhatsApp" width="560" />
 </p>
 
-This package only **generates** QR codes. It is not a scanner, never asks for camera permission and is not a barcode library.
+To read a QR code back (camera or image upload), use the companion package [`qr-scan-studio`](https://www.npmjs.com/package/qr-scan-studio). This package only **generates** codes and never asks for camera permission.
 
 ## Contents
 
@@ -449,6 +449,7 @@ Implementation notes: no `window`, `document`, `canvas`, `btoa`, `Buffer` or `Te
 - **React Native: Metro picks the web build**: import from `qr-gen-studio/native`.
 - **Wi-Fi code not accepted**: the phone camera needs the exact security type. Check `security` and the password length.
 - **Calendar event on the wrong time**: add `timezone`, or include an offset (`+05:30`) or `Z` in the date string.
+
 
 ## API reference
 
